@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Детейлинг студия Ледовских — Челябинск</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#090b10; --surface:#121621; --surface-2:#1a2030; --border:rgba(255,255,255,0.09); --text:#f3f6fb; --muted:#97a3b8; --accent:#6366f1; --accent-2:#818cf8; --glow:rgba(99,102,241,0.3); --radius:18px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Manrope',sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .container { width:min(1140px,92%); margin:0 auto; }
+    header { position:sticky; top:0; z-index:40; backdrop-filter:blur(14px); background:rgba(9,11,16,0.86); border-bottom:1px solid var(--border); }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:15px 0; gap:16px; }
+    .logo { display:flex; align-items:center; gap:11px; text-decoration:none; color:#fff; font-weight:800; font-size:1.1rem; }
+    .logo-m { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#6366f1,#4f46e5); display:grid; place-items:center; font-weight:800; box-shadow:0 0 22px var(--glow); }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-weight:600; font-size:0.93rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 22px; border-radius:12px; font-weight:700; font-size:0.94rem; text-decoration:none; border:none; cursor:pointer; font-family:inherit; transition:0.18s; }
+    .btn-primary { background:linear-gradient(135deg,#6366f1,#4f46e5); color:#fff; box-shadow:0 10px 26px var(--glow); }
+    .btn-primary:hover { transform:translateY(-1px); }
+    .btn-outline { background:rgba(255,255,255,0.04); color:#fff; border:1px solid var(--border); }
+    .hero { padding:68px 0 58px; background:radial-gradient(circle at 82% 18%, rgba(99,102,241,0.18), transparent 44%); }
+    .hero-grid { display:grid; grid-template-columns:1.18fr 0.82fr; gap:38px; align-items:center; }
+    .badge { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; background:rgba(99,102,241,0.14); border:1px solid rgba(129,140,248,0.34); color:#c7d2fe; font-size:0.84rem; font-weight:700; margin-bottom:18px; }
+    h1 { font-size:clamp(2.1rem,4.3vw,3.2rem); line-height:1.12; font-weight:800; margin-bottom:18px; }
+    h1 span { color:var(--accent-2); }
+    .hero-sub { color:var(--muted); font-size:1.05rem; max-width:550px; margin-bottom:26px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .hero-card { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:28px; }
+    .hero-card ul { list-style:none; display:grid; gap:11px; margin:16px 0 22px; font-size:0.92rem; color:#e0e7ff; }
+    .hero-card li::before { content:"✦ "; color:var(--accent-2); }
+    section { padding:60px 0; }
+    h2 { font-size:clamp(1.65rem,3vw,2.2rem); font-weight:800; margin-bottom:10px; }
+    .sub { color:var(--muted); margin-bottom:28px; max-width:540px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+    .card p { font-size:0.9rem; color:var(--muted); }
+    .price { font-weight:800; color:var(--accent-2); font-size:1.08rem; }
+    .calc-box { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:30px; display:grid; grid-template-columns:1.25fr 0.75fr; gap:26px; }
+    .row-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
+    .cls-btn { padding:12px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); color:var(--muted); font-family:inherit; font-weight:700; cursor:pointer; }
+    .cls-btn.active { border-color:var(--accent); background:rgba(99,102,241,0.18); color:#fff; }
+    .checks { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .chk { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:13px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); cursor:pointer; user-select:none; }
+    .chk.on { border-color:var(--accent); background:rgba(99,102,241,0.16); }
+    .chk input { display:none; }
+    .chk span:first-of-type { font-size:0.9rem; font-weight:600; }
+    .chk span:last-of-type { font-size:0.84rem; color:var(--accent-2); font-weight:700; white-space:nowrap; }
+    .summary { background:#0c0f18; border:1px solid var(--border); border-radius:18px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    .sum-big { font-size:2rem; font-weight:800; color:var(--accent-2); }
+    .input { width:100%; padding:12px 14px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); color:#fff; font-family:inherit; font-size:0.92rem; margin-bottom:10px; }
+    .contact-box { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:30px; display:flex; justify-content:space-between; align-items:center; gap:22px; flex-wrap:wrap; }
+    footer { padding:26px 0; text-align:center; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+    @media(max-width:900px){ .hero-grid,.calc-box{grid-template-columns:1fr;} .grid-3{grid-template-columns:repeat(2,1fr);} .nav-links{display:none;} }
+    @media(max-width:580px){ .grid-3,.row-3,.checks{grid-template-columns:1fr;} .calc-box,.contact-box{padding:20px;} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo"><div class="logo-m">ДЛ</div><span>СТУДИЯ ЛЕДОВСКИХ</span></a>
+    <ul class="nav-links"><li><a href="#services">Услуги</a></li><li><a href="#calc">Калькулятор</a></li><li><a href="#contacts">Контакты</a></li></ul>
+    <a href="#calc" class="btn btn-primary">Рассчитать цену</a>
+  </div>
+</header>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">Челябинск · ул. Дзержинского, 33</div>
+      <h1>Детейлинг студия Ледовских — <span>идеальный уход за авто</span></h1>
+      <p class="hero-sub">Трёхфазная мойка, полировка кузова, химчистка салона с разбором, мойка двигателя и подвески, защитные покрытия и бронирование плёнкой.</p>
+      <div class="actions">
+        <a href="#calc" class="btn btn-primary">Посчитать стоимость</a>
+        <a href="https://t.me/detailingled" target="_blank" class="btn btn-outline">Telegram студии</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3 style="margin-bottom:8px;">Уход от подвески до крыши</h3>
+      <ul>
+        <li>Детейлинг-мойка двигателя и подвески с консервацией</li>
+        <li>Глубокая химчистка салона с полным разбором сидений</li>
+        <li>Восстановительная полировка и защитная керамика</li>
+        <li>Бронирование зон риска и всего кузова плёнкой</li>
+      </ul>
+      <a href="#calc" class="btn btn-primary" style="width:100%;">Собрать комплекс услуг</a>
+    </div>
+  </div>
+</section>
+<section id="services">
+  <div class="container">
+    <h2>Основные направления</h2>
+    <p class="sub">Бережная работа проверенными составами и точная оценка перед стартом.</p>
+    <div class="grid-3">
+      <div class="card"><div><h3>Трёхфазная мойка</h3><p>Деликатная очистка кузова, дисков и проёмов без риска появления царапин.</p></div><div class="price">от 2 200 ₽</div></div>
+      <div class="card"><div><h3>Полировка кузова</h3><p>Возвращаем глубину цвета, убираем риски, паутинку и следы моек.</p></div><div class="price">от 9 500 ₽</div></div>
+      <div class="card"><div><h3>Химчистка с разбором</h3><p>Чистка каждого сантиметра салона, ковролина, кожи, потолка и багажника.</p></div><div class="price">от 8 500 ₽</div></div>
+      <div class="card"><div><h3>Мойка двигателя и подвески</h3><p>Безопасная очистка диэлектрическими составами + консервация пластика и резины.</p></div><div class="price">от 3 500 ₽</div></div>
+      <div class="card"><div><h3>Защитные покрытия</h3><p>Керамика, жидкое стекло и антидождь для стойкого гидрофоба и блеска.</p></div><div class="price">от 11 000 ₽</div></div>
+      <div class="card"><div><h3>Бронирование плёнкой</h3><p>Защита капота, фар, бампера и зон риска полиуретановой плёнкой от сколов.</p></div><div class="price">от 14 000 ₽</div></div>
+    </div>
+  </div>
+</section>
+<section id="calc">
+  <div class="container">
+    <h2>Онлайн-калькулятор</h2>
+    <p class="sub">Выберите класс авто и услуги — заявка откроется сразу в мессенджере.</p>
+    <div class="calc-box">
+      <div>
+        <div class="row-3" id="clsRow">
+          <button type="button" class="cls-btn active" data-m="1" data-n="Седан">Седан / Хэтчбек</button>
+          <button type="button" class="cls-btn" data-m="1.2" data-n="Кроссовер">Кроссовер</button>
+          <button type="button" class="cls-btn" data-m="1.35" data-n="Внедорожник">Внедорожник</button>
+        </div>
+        <div class="checks" id="chkBox">
+          <label class="chk on"><input type="checkbox" value="Полировка кузова" data-p="9500" checked><span>Полировка кузова</span><span>от 9 500 ₽</span></label>
+          <label class="chk"><input type="checkbox" value="Химчистка с разбором" data-p="8500"><span>Химчистка с разбором</span><span>от 8 500 ₽</span></label>
+          <label class="chk"><input type="checkbox" value="Мойка двигателя и подвески" data-p="3500"><span>Двигатель + подвеска</span><span>от 3 500 ₽</span></label>
+          <label class="chk"><input type="checkbox" value="Защитная керамика" data-p="11000"><span>Керамика</span><span>от 11 000 ₽</span></label>
+          <label class="chk"><input type="checkbox" value="Бронирование плёнкой" data-p="14000"><span>Бронирование плёнкой</span><span>от 14 000 ₽</span></label>
+          <label class="chk"><input type="checkbox" value="Трёхфазная мойка" data-p="2200"><span>Трёхфазная мойка</span><span>от 2 200 ₽</span></label>
+        </div>
+      </div>
+      <div class="summary">
+        <div>
+          <div style="font-size:0.84rem; color:var(--muted);">Предварительно:</div>
+          <div class="sum-big" id="sumOut">от 9 500 ₽</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-top:6px;" id="listOut">Седан: Полировка кузова</div>
+        </div>
+        <div>
+          <input type="text" id="carIn" class="input" placeholder="Марка и модель авто">
+          <button type="button" class="btn btn-primary" id="waBtn" style="width:100%; margin-bottom:8px;">Записаться в WhatsApp</button>
+          <button type="button" class="btn btn-outline" id="tgBtn" style="width:100%;">Открыть Telegram</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contacts">
+  <div class="container">
+    <div class="contact-box">
+      <div><h2>Детейлинг студия Ледовских · Челябинск</h2><p style="color:var(--muted); margin-top:6px;">ул. Дзержинского, 33 · +7 (900) 084-84-08</p></div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="tel:+79000848408" class="btn btn-primary">Позвонить</a>
+        <a href="https://t.me/detailingled" target="_blank" class="btn btn-outline">Telegram @detailingled</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="container">© Детейлинг студия Ледовских, Челябинск · Демо-макет сайта</div></footer>
+<script>
+  let mult=1, cname='Седан';
+  const chks = document.querySelectorAll('#chkBox .chk');
+  function rnd(n){ return Math.round(n/500)*500; }
+  function upd(){
+    let s=0, arr=[];
+    chks.forEach(c=>{
+      const cb=c.querySelector('input'), p=rnd(Number(cb.dataset.p)*mult);
+      c.querySelectorAll('span')[1].textContent = `от ${p.toLocaleString('ru-RU')} ₽`;
+      if(cb.checked){ c.classList.add('on'); s+=p; arr.push(cb.value); } else c.classList.remove('on');
+    });
+    document.getElementById('sumOut').textContent = arr.length ? `от ${s.toLocaleString('ru-RU')} ₽` : 'Выберите услугу';
+    document.getElementById('listOut').textContent = arr.length ? `${cname}: ${arr.join(', ')}` : 'Отметьте пункты слева';
+    return { s, arr };
+  }
+  document.querySelectorAll('#clsRow .cls-btn').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#clsRow .cls-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); mult=Number(b.dataset.m); cname=b.dataset.n; upd();
+  }));
+  chks.forEach(c=>c.addEventListener('click',e=>{
+    if(e.target.tagName!=='INPUT'){ const cb=c.querySelector('input'); cb.checked=!cb.checked; }
+    upd();
+  }));
+  function msg(){
+    const { s, arr } = upd(), car = document.getElementById('carIn').value.trim() || 'не указано';
+    return `Здравствуйте! Хочу записаться в Детейлинг студию Ледовских (Челябинск).\nАвто: ${car} (${cname})\nУслуги: ${arr.join(', ') || 'Консультация'}\nРасчёт: от ${s.toLocaleString('ru-RU')} ₽`;
+  }
+  document.getElementById('waBtn').addEventListener('click',()=>window.open(`https://wa.me/79000848408?text=${encodeURIComponent(msg())}`,'_blank'));
+  document.getElementById('tgBtn').addEventListener('click',()=>window.open(`https://t.me/detailingled`,'_blank'));
+  upd();
+</script>
+</body>
+</html>

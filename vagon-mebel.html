@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAGON Мебель — Кухни и шкафы на заказ в Краснодаре</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f7f5f2; --surface:#ffffff; --border:#e6e0d8; --text:#181615; --muted:#6e6760; --accent:#8c5a32; --dark:#1c1917; --soft:#f3eae0; --radius:20px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Manrope',sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .container { width:min(1140px,92%); margin:0 auto; }
+    header { position:sticky; top:0; z-index:40; background:rgba(247,245,242,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:15px 0; gap:16px; }
+    .logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:1.15rem; letter-spacing:0.06em; }
+    .logo-m { width:38px; height:38px; border-radius:10px; background:var(--dark); color:#e7cba8; display:grid; place-items:center; font-weight:800; }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-weight:600; font-size:0.93rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 22px; border-radius:12px; font-weight:700; font-size:0.94rem; text-decoration:none; border:none; cursor:pointer; font-family:inherit; transition:0.18s; }
+    .btn-primary { background:var(--dark); color:#fff; }
+    .btn-primary:hover { background:var(--accent); transform:translateY(-1px); }
+    .btn-soft { background:var(--soft); color:var(--accent); }
+    .hero { padding:64px 0 54px; background:radial-gradient(circle at 82% 20%, rgba(140,90,50,0.12), transparent 44%); }
+    .hero-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:center; }
+    .pill { display:inline-block; padding:6px 14px; border-radius:999px; background:var(--soft); color:var(--accent); font-weight:700; font-size:0.84rem; margin-bottom:16px; }
+    h1 { font-size:clamp(2rem,4.2vw,3.15rem); line-height:1.13; font-weight:800; margin-bottom:16px; }
+    h1 span { color:var(--accent); }
+    .hero-sub { color:var(--muted); font-size:1.05rem; margin-bottom:26px; max-width:540px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px; }
+    .card-dark { background:var(--dark); color:#f5f5f4; border-radius:24px; padding:28px; }
+    .card-dark ul { list-style:none; display:grid; gap:11px; margin:16px 0 22px; color:#d6d3d1; font-size:0.93rem; }
+    .card-dark li::before { content:"◆ "; color:#e7cba8; }
+    section { padding:56px 0; }
+    h2 { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:10px; }
+    .sub { color:var(--muted); margin-bottom:28px; max-width:560px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .card p { font-size:0.9rem; color:var(--muted); }
+    .price { font-weight:800; color:var(--accent); font-size:1.12rem; }
+    .calc-box { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:30px; display:grid; grid-template-columns:1.2fr 0.8fr; gap:26px; }
+    .row-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:8px 0 18px; }
+    .opt { padding:12px; border-radius:12px; border:1.5px solid var(--border); background:#f7f5f2; font-family:inherit; font-weight:700; font-size:0.88rem; cursor:pointer; }
+    .opt.active { border-color:var(--accent); background:var(--soft); color:var(--accent); }
+    input[type="range"] { width:100%; accent-color:var(--accent); margin:8px 0 20px; }
+    .summary { background:#f7f5f2; border:1px solid var(--border); border-radius:18px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    .sum-big { font-size:1.95rem; font-weight:800; color:var(--accent); }
+    .input { width:100%; padding:12px 14px; border-radius:11px; border:1px solid var(--border); font-family:inherit; font-size:0.92rem; margin-bottom:10px; }
+    .banner { background:var(--dark); color:#fff; border-radius:24px; padding:32px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    footer { padding:24px 0; text-align:center; color:var(--muted); font-size:0.85rem; }
+    @media(max-width:900px){ .hero-grid,.calc-box{grid-template-columns:1fr;} .grid-3{grid-template-columns:repeat(2,1fr);} .nav-links{display:none;} }
+    @media(max-width:580px){ .grid-3,.row-3{grid-template-columns:1fr;} .calc-box,.banner{padding:20px;} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo"><div class="logo-m">V</div><span>VAGON МЕБЕЛЬ</span></a>
+    <ul class="nav-links"><li><a href="#catalog">Направления</a></li><li><a href="#calc">Калькулятор</a></li><li><a href="#contacts">Контакты</a></li></ul>
+    <a href="tel:+79615884846" class="btn btn-primary">+7 (961) 588-48-46</a>
+  </div>
+</header>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="pill">Краснодар · ул. Адмирала Крузенштерна, 6 (Любимово)</div>
+      <h1>Кухни и шкафы на заказ <span>по индивидуальным размерам</span></h1>
+      <p class="hero-sub">Собственное производство в Краснодаре: современные кухни до потолка, встроенные шкафы, гардеробные и корпусная мебель под ключ с 3D-проектом.</p>
+      <div class="actions">
+        <a href="#calc" class="btn btn-primary">Рассчитать проект</a>
+        <a href="https://t.me/vagon_meb" target="_blank" class="btn btn-soft">Наш Telegram</a>
+      </div>
+    </div>
+    <div class="card-dark">
+      <h3>Полный цикл без посредников</h3>
+      <ul>
+        <li>Точный лазерный замер и 3D-визуализация</li>
+        <li>Качественные фасады МДФ, эмаль, пластик и фурнитура с доводчиками</li>
+        <li>Фиксированная цена и сроки по договору</li>
+        <li>Аккуратная доставка и чистый монтаж в Краснодаре</li>
+      </ul>
+      <a href="#calc" class="btn" style="width:100%; background:#e7cba8; color:#1c1917;">Посчитать стоимость кухни</a>
+    </div>
+  </div>
+</section>
+<section id="catalog">
+  <div class="container">
+    <h2>Что мы изготавливаем</h2>
+    <p class="sub">Индивидуальные проекты под планировку вашей квартиры или дома.</p>
+    <div class="grid-3">
+      <div class="card"><div><h3>Кухни на заказ</h3><p>Прямые, угловые, П-образные, с островом и антресолями в потолок без зазоров.</p></div><div class="price">от 35 000 ₽/м.п.</div></div>
+      <div class="card"><div><h3>Шкафы и гардеробные</h3><p>Распашные шкафы, встроенные в нишу, прихожие и продуманные гардеробные комнаты.</p></div><div class="price">от 45 000 ₽</div></div>
+      <div class="card"><div><h3>Мебель в санузел и гостиную</h3><p>Тумбы под раковину, ТВ-зоны, стеллажи и рабочие столы в едином стиле.</p></div><div class="price">от 25 000 ₽</div></div>
+    </div>
+  </div>
+</section>
+<section id="calc">
+  <div class="container">
+    <h2>Калькулятор кухни и шкафа</h2>
+    <p class="sub">Прикиньте бюджет и получите 3D-расчёт от студии VAGON.</p>
+    <div class="calc-box">
+      <div>
+        <div style="display:flex; justify-content:space-between; font-weight:700;"><span>Длина мебели</span><span id="lenVal">3.2 м</span></div>
+        <input type="range" id="lenRange" min="1.5" max="7" step="0.1" value="3.2">
+        <div style="font-weight:700;">Тип изделия</div>
+        <div class="row-3" id="shapeRow">
+          <button type="button" class="opt active" data-m="1" data-n="Прямая кухня">Прямая кухня</button>
+          <button type="button" class="opt" data-m="1.15" data-n="Угловая кухня">Угловая кухня</button>
+          <button type="button" class="opt" data-m="0.8" data-n="Шкаф / гардеробная">Шкаф / гардероб</button>
+        </div>
+        <div style="font-weight:700;">Материал фасадов</div>
+        <div class="row-3" id="matRow">
+          <button type="button" class="opt active" data-r="36000" data-n="ЛДСП / МДФ плёнка">МДФ плёнка</button>
+          <button type="button" class="opt" data-r="48000" data-n="Пластик / AGT">Пластик / AGT</button>
+          <button type="button" class="opt" data-r="62000" data-n="Эмаль премиум">Эмаль</button>
+        </div>
+      </div>
+      <div class="summary">
+        <div>
+          <div style="font-size:0.84rem; color:var(--muted);">Ориентировочный бюджет:</div>
+          <div class="sum-big" id="sumEl">от 115 000 ₽</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-top:6px;" id="metaEl">Прямая кухня · 3.2 м · ЛДСП / МДФ плёнка</div>
+        </div>
+        <div>
+          <input type="text" id="noteIn" class="input" placeholder="Район Краснодара / комментарий">
+          <button type="button" class="btn btn-primary" id="waBtn" style="width:100%; margin-bottom:8px;">Получить расчёт в WhatsApp</button>
+          <button type="button" class="btn btn-soft" id="tgBtn" style="width:100%;">Открыть Telegram</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contacts">
+  <div class="container">
+    <div class="banner">
+      <div><h2>VAGON Мебель · Краснодар</h2><p style="color:#d6d3d1; margin-top:6px;">ул. Адмирала Крузенштерна, 6 (1 этаж) · +7 (961) 588-48-46</p></div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="tel:+79615884846" class="btn" style="background:#e7cba8; color:#1c1917;">Позвонить</a>
+        <a href="https://t.me/vagon_meb" target="_blank" class="btn btn-soft">Telegram @vagon_meb</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="container">© Студия мебели VAGON, Краснодар · Демо-макет сайта</div></footer>
+<script>
+  let shapeMult=1, shapeName='Прямая кухня', rate=36000, matName='ЛДСП / МДФ плёнка';
+  const lenR = document.getElementById('lenRange');
+  function upd(){
+    const l = Number(lenR.value);
+    document.getElementById('lenVal').textContent = `${l.toFixed(1)} м`;
+    const s = Math.round((l*rate*shapeMult)/1000)*1000;
+    document.getElementById('sumEl').textContent = `от ${s.toLocaleString('ru-RU')} ₽`;
+    document.getElementById('metaEl').textContent = `${shapeName} · ${l.toFixed(1)} м · ${matName}`;
+    return { l, s };
+  }
+  lenR.addEventListener('input', upd);
+  document.querySelectorAll('#shapeRow .opt').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#shapeRow .opt').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); shapeMult=Number(b.dataset.m); shapeName=b.dataset.n; upd();
+  }));
+  document.querySelectorAll('#matRow .opt').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#matRow .opt').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); rate=Number(b.dataset.r); matName=b.dataset.n; upd();
+  }));
+  function msg(){
+    const { l, s } = upd(), n = document.getElementById('noteIn').value.trim() || 'Краснодар';
+    return `Здравствуйте! Хочу рассчитать проект в VAGON Мебель.\nИзделие: ${shapeName}, длина ~${l.toFixed(1)} м\nФасады: ${matName}\nКомментарий: ${n}\nОриентир: от ${s.toLocaleString('ru-RU')} ₽`;
+  }
+  document.getElementById('waBtn').addEventListener('click',()=>window.open(`https://wa.me/79615884846?text=${encodeURIComponent(msg())}`,'_blank'));
+  document.getElementById('tgBtn').addEventListener('click',()=>window.open(`https://t.me/vagon_meb`,'_blank'));
+  upd();
+</script>
+</body>
+</html>
