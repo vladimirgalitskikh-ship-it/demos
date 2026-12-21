@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ВЫСОТА — Натяжные потолки в Казани и пригороде</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --border: #e8e2d9;
+      --text: #1c1917;
+      --muted: #6b635b;
+      --accent: #b45309;
+      --accent-dark: #92400e;
+      --accent-soft: #fef3c7;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header { position: sticky; top: 0; z-index: 40; background: rgba(250,248,245,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; }
+    .logo-mark { width: 38px; height: 38px; border-radius: 10px; background: #1c1917; color: #fbbf24; display: grid; place-items: center; font-weight: 800; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.93rem; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 0.94rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit; transition: 0.18s; }
+    .btn-primary { background: #1c1917; color: #fff; }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    .hero { padding: 66px 0 56px; background: radial-gradient(circle at 82% 20%, rgba(180, 83, 9, 0.11), transparent 44%); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .kicker { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; font-size: 0.84rem; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.13; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+    h1 span { color: var(--accent); }
+    .hero-sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 26px; max-width: 540px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .stat strong { display: block; font-size: 1.12rem; color: var(--accent-dark); }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+
+    .hero-card { background: #1c1917; color: #f5f5f4; border-radius: 24px; padding: 28px; box-shadow: 0 24px 50px rgba(28,25,23,0.18); }
+    .hero-card h3 { font-size: 1.22rem; margin-bottom: 12px; }
+    .hero-card ul { list-style: none; display: grid; gap: 11px; margin: 16px 0 22px; color: #d6d3d1; font-size: 0.93rem; }
+    .hero-card li::before { content: "✦ "; color: #fbbf24; font-weight: 800; }
+
+    section { padding: 58px 0; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 10px; }
+    .sub { color: var(--muted); margin-bottom: 28px; max-width: 560px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .card h3 { font-size: 1.04rem; margin-bottom: 6px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+
+    .calc-box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 30px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; }
+    .range-group { margin-bottom: 20px; }
+    .range-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.94rem; margin-bottom: 8px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .type-btn { padding: 12px; border-radius: 12px; border: 1.5px solid var(--border); background: #faf8f5; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .type-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+
+    .summary { background: #faf8f5; border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .sum-num { font-size: 2rem; font-weight: 800; color: var(--accent-dark); }
+    .input { width: 100%; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border); font-family: inherit; font-size: 0.92rem; margin-bottom: 10px; }
+
+    .banner { background: #1c1917; color: #fff; border-radius: 24px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .banner p { color: #d6d3d1; max-width: 500px; margin-top: 6px; }
+    footer { padding: 24px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .calc-box { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 580px) {
+      .grid-4, .type-row, .stats { grid-template-columns: 1fr; }
+      .calc-box, .banner { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo"><div class="logo-mark">В</div><span>ВЫСОТА · ПОТОЛКИ</span></a>
+    <ul class="nav-links">
+      <li><a href="#solutions">Решения</a></li>
+      <li><a href="#calc">Калькулятор</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <a href="tel:+79274185338" class="btn btn-primary">+7 (927) 418-53-38</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="kicker">Казань · Высокая Гора · Лаишево и пригород</div>
+      <h1>Натяжные потолки любой сложности <span>под ключ за 1 день</span></h1>
+      <p class="hero-sub">Матовые, сатиновые, теневые профили EuroKRAAB, световые линии, скрытые карнизы и трековое освещение. Чистый монтаж без пыли.</p>
+      <div class="actions">
+        <a href="#calc" class="btn btn-primary">Рассчитать стоимость</a>
+        <a href="https://t.me/potolkikazanvisota" target="_blank" class="btn btn-outline">Наш Telegram-канал</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>0 ₽ замер</strong><span>Выезд с образцами</span></div>
+        <div class="stat"><strong>1 день</strong><span>Аккуратный монтаж</span></div>
+        <div class="stat"><strong>Без запаха</strong><span>Безопасные полотна</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Бесплатный замер и смета на месте</h3>
+      <ul>
+        <li>Привезём каталог фактур, профилей и светильников</li>
+        <li>Поможем продумать свет, скрытые гардины и ниши</li>
+        <li>Фиксируем итоговую цену до начала монтажа</li>
+        <li>Работаем по Казани и пригородам (Высокая Гора, Лаишево)</li>
+      </ul>
+      <a href="#calc" class="btn" style="width:100%; background:#fbbf24; color:#1c1917;">Посчитать свой потолок</a>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="container">
+    <h2>Популярные решения</h2>
+    <p class="sub">От аккуратной классики до современных дизайнерских систем со световыми линиями и теневым примыканием.</p>
+    <div class="grid-4">
+      <div class="card"><div><h3>Классика мат / сатин</h3><p>Идеально ровная поверхность без бликов, влагостойкость и быстрый монтаж.</p></div><div class="price">от 650 ₽/м²</div></div>
+      <div class="card"><div><h3>Теневой профиль</h3><p>Чёткий ровный зазор по периметру без резиновых вставок и плинтусов.</p></div><div class="price">от 1 100 ₽/м²</div></div>
+      <div class="card"><div><h3>Световые линии и треки</h3><p>Современное зонирование светом и встроенные магнитные трековые системы.</p></div><div class="price">от 1 400 ₽/м.п.</div></div>
+      <div class="card"><div><h3>Скрытые карнизы</h3><p>Ниша под шторы со встроенной подсветкой для эффекта парящего текстиля.</p></div><div class="price">от 1 200 ₽/м.п.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="container">
+    <h2>Калькулятор натяжного потолка</h2>
+    <p class="sub">Задайте параметры комнаты — расчёт сразу можно отправить мастеру Дмитрию на бесплатный замер.</p>
+    <div class="calc-box">
+      <div>
+        <div class="range-group">
+          <div class="range-top"><span>Площадь помещения</span><span id="areaVal">18 м²</span></div>
+          <input type="range" id="areaRange" min="4" max="80" value="18">
+        </div>
+        <div class="range-group">
+          <div class="range-top"><span>Точечные светильники</span><span id="lightsVal">6 шт</span></div>
+          <input type="range" id="lightsRange" min="0" max="24" value="6">
+        </div>
+        <div class="range-group">
+          <div class="range-top"><span>Профиль / вариант примыкания</span></div>
+          <div class="type-row" id="profileRow">
+            <button type="button" class="type-btn active" data-rate="700" data-name="Классика (мат/сатин)">Классика</button>
+            <button type="button" class="type-btn" data-rate="1050" data-name="Теневой профиль">Теневой</button>
+            <button type="button" class="type-btn" data-rate="1350" data-name="Парящий / световые линии">Световые линии</button>
+          </div>
+        </div>
+      </div>
+      <div class="summary">
+        <div>
+          <div style="font-size:0.84rem; color:var(--muted);">Ориентировочная смета:</div>
+          <div class="sum-num" id="totalOut">15 600 ₽</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-top:6px;" id="metaOut">18 м² · 6 светильников · Классика (мат/сатин)</div>
+        </div>
+        <div>
+          <input type="text" id="locIn" class="input" placeholder="Район / населённый пункт">
+          <button type="button" class="btn btn-primary" id="waBtn" style="width:100%; margin-bottom:8px;">Записаться на замер (WhatsApp)</button>
+          <button type="button" class="btn btn-outline" id="tgBtn" style="width:100%;">Написать в Telegram</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="container">
+    <div class="banner">
+      <div>
+        <h2>Запишитесь на бесплатный замер</h2>
+        <p>Приедем в удобный день по Казани, Высокой Горе и Лаишево, привезём образцы и сделаем точный расчёт.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="tel:+79274185338" class="btn" style="background:#fbbf24; color:#1c1917;">+7 (927) 418-53-38 (Дмитрий)</a>
+        <a href="https://t.me/potolkikazanvisota" target="_blank" class="btn btn-outline" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.25);">Telegram @potolkikazanvisota</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container">© «ВЫСОТА» — Натяжные потолки в Казани · Демо-макет сайта</div></footer>
+
+<script>
+  let rate = 700, pname = 'Классика (мат/сатин)';
+  const areaR = document.getElementById('areaRange');
+  const lightsR = document.getElementById('lightsRange');
+  const areaVal = document.getElementById('areaVal');
+  const lightsVal = document.getElementById('lightsVal');
+  const totalOut = document.getElementById('totalOut');
+  const metaOut = document.getElementById('metaOut');
+
+  function calc() {
+    const a = Number(areaR.value), l = Number(lightsR.value);
+    areaVal.textContent = `${a} м²`;
+    lightsVal.textContent = `${l} шт`;
+    const sum = a * rate + l * 500;
+    totalOut.textContent = `от ${sum.toLocaleString('ru-RU')} ₽`;
+    metaOut.textContent = `${a} м² · ${l} светильников · ${pname}`;
+    return { a, l, sum };
+  }
+  areaR.addEventListener('input', calc);
+  lightsR.addEventListener('input', calc);
+  document.querySelectorAll('#profileRow .type-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#profileRow .type-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); rate = Number(b.dataset.rate); pname = b.dataset.name; calc();
+  }));
+  function msg() {
+    const { a, l, sum } = calc();
+    const loc = document.getElementById('locIn').value.trim() || 'Казань';
+    return `Здравствуйте, Дмитрий! Хочу записаться на замер потолка в «ВЫСОТА».\nПараметры: ${a} м², ${l} светильников, ${pname}\nРайон: ${loc}\nРасчёт на сайте: от ${sum.toLocaleString('ru-RU')} ₽`;
+  }
+  document.getElementById('waBtn').addEventListener('click', () => window.open(`https://wa.me/79274185338?text=${encodeURIComponent(msg())}`, '_blank'));
+  document.getElementById('tgBtn').addEventListener('click', () => window.open(`https://t.me/+79274185338?text=${encodeURIComponent(msg())}`, '_blank'));
+  calc();
+</script>
+</body>
+</html>
